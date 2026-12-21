@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio — Librairie indépendante, chaque livre a sa place</title>
+<meta name="description" content="Folio : étagère 3D interactive, livre 3D à faire tourner et à ouvrir, conseiller de lecture avec constellation en direct, vitrine au glisser-déposer, click &amp; collect et chiffres de la librairie.">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='8' width='34' height='48' rx='4' fill='%23e0573a'/%3E%3Crect x='16' y='8' width='4' height='48' fill='%23b8432b'/%3E%3Cpath d='M44 12h6a4 4 0 0 1 4 4v40H44z' fill='%23f3ead8'/%3E%3Cpath d='M28 8v20l5-4 5 4V8z' fill='%23d8a64a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('folio-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#accueil" aria-label="Folio, accueil">
+    <svg viewBox="0 0 40 40" aria-hidden="true" class="logo"><rect class="l1" x="6" y="6" width="22" height="30" rx="3"/><rect class="l2" x="10" y="6" width="3" height="30"/><path class="l3" d="M28 9h4a3 3 0 0 1 3 3v24h-7z"/><path class="l4" d="M18 6v12l3.5-2.6L25 18V6z"/></svg>
+    <span>Folio</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="#etagere">Étagère</a>
+    <a href="#conseiller">Conseiller</a>
+    <a href="#vitrine">Vitrine</a>
+    <a href="#panier">Click &amp; collect</a>
+    <a href="#chiffres">Chiffres</a>
+  </nav>
+  <div class="top-actions">
+    <a class="cart-pill" href="#panier" aria-label="Voir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-1.5 15.5a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span id="cartCount">0</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Passer au thème clair">
+      <svg viewBox="0 0 24 24" class="i-moon" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg viewBox="0 0 24 24" class="i-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================ ACCUEIL ============================ -->
+<section class="hero" id="accueil">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Librairie indépendante · La Marsa</p>
+      <h1>Chaque livre <em>a sa place.</em></h1>
+      <p class="lead">Tirez un livre de l'étagère, faites-le tourner entre vos doigts et ouvrez-le. Dites au conseiller ce que vous avez envie de ressentir, composez la vitrine du mois au glisser-déposer et réservez en click &amp; collect : Folio fait vivre toute la librairie.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#etagere">Parcourir l'étagère</a>
+        <a class="btn ghost" href="#conseiller">Trouver mon livre</a>
+      </div>
+      <dl class="hero-kpis">
+        <div><dt>Titres</dt><dd><span id="kpiTitles">0</span></dd></div>
+        <div><dt>En stock</dt><dd><span id="kpiStock">0</span></dd></div>
+        <div><dt>Réservations</dt><dd><span id="kpiResa">0</span></dd></div>
+        <div><dt>Commandes</dt><dd><span id="kpiOrders">0</span></dd></div>
+      </dl>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-scene">
+        <div class="hbook" id="heroBook">
+          <div class="hb-face hb-front" id="heroCover"></div>
+          <div class="hb-face hb-back"></div>
+          <div class="hb-face hb-spine" id="heroSpine"></div>
+          <div class="hb-face hb-pages"></div>
+          <div class="hb-face hb-top"></div>
+          <div class="hb-face hb-bottom"></div>
+        </div>
+        <div class="hero-shadow"></div>
+      </div>
+      <p class="hero-note"><span>Coup de cœur de la semaine</span><b id="heroTitle">—</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ÉTAGÈRE ============================ -->
+<section class="sec" id="etagere">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">01 · L'étagère</p>
+      <h2>Tirez un livre, <em>il sort du rayon.</em></h2>
+      <p class="sub">Touchez une tranche : le livre glisse hors de l'étagère et arrive dans la liseuse. Faites-le tourner du doigt ou de la souris, puis ouvrez-le.</p>
+    </div>
+    <div class="shelf-grid">
+    <div class="shelf-col">
+    <div class="chips" id="genres" role="radiogroup" aria-label="Filtrer par genre"></div>
+    <div class="shelf-wrap">
+      <div class="shelf" id="shelf" aria-label="Étagère des livres"></div>
+    </div>
+    </div>
+
+    <div class="reader" id="reader">
+      <div class="stage" id="stage" aria-label="Livre en 3D : glissez pour le faire tourner">
+        <div class="rbook" id="rbook">
+          <div class="rb-face rb-front" id="rbFront"><div class="rb-cover" id="rbCover"></div><div class="rb-inside" id="rbInside"></div></div>
+          <div class="rb-face rb-back" id="rbBack"></div>
+          <div class="rb-face rb-spine" id="rbSpine"></div>
+          <div class="rb-face rb-pages"></div>
+          <div class="rb-face rb-top"></div>
+          <div class="rb-face rb-bottom"></div>
+          <div class="rb-face rb-page1" id="rbPage1"></div>
+        </div>
+        <div class="stage-floor"></div>
+        <p class="stage-hint" id="stageHint">↔ Glissez pour faire tourner</p>
+      </div>
+      <div class="rinfo">
+        <p class="rgenre" id="rGenre">Roman</p>
+        <h3 id="rTitle">—</h3>
+        <p class="rauthor" id="rAuthor">—</p>
+        <div class="stars" id="rStars" aria-label="Note des lecteurs"></div>
+        <ul class="rmeta">
+          <li><span>Pages</span><b id="rPages">0</b></li>
+          <li><span>Prix</span><b id="rPrice">0</b></li>
+          <li><span>Stock</span><b id="rStock">0</b></li>
+        </ul>
+        <div class="ractions">
+          <button class="btn ghost sm" id="openBtn" aria-pressed="false">Ouvrir le livre</button>
+          <button class="btn ghost sm" id="turnBtn">Voir le dos</button>
+          <button class="btn primary sm" id="addBtn">Ajouter au panier</button>
+        </div>
+        <p class="rnote" id="rNote" role="status"></p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONSEILLER ============================ -->
+<section class="sec alt" id="conseiller">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">02 · Le conseiller</p>
+      <h2>Dites ce que vous voulez <em>ressentir.</em></h2>
+      <p class="sub">Quatre curseurs, et la constellation des livres se réorganise en direct autour de vos envies. Les trois étoiles reliées sont vos meilleures correspondances.</p>
+    </div>
+    <div class="advisor">
+      <div class="card controls">
+        <div class="ctl">
+          <label for="rMood">Ambiance <output id="oMood">Douce-amère</output></label>
+          <input type="range" id="rMood" min="0" max="100" value="45">
+          <div class="ends"><span>Lumineuse</span><span>Sombre</span></div>
+        </div>
+        <div class="ctl">
+          <label for="rPace">Rythme <output id="oPace">Posé</output></label>
+          <input type="range" id="rPace" min="0" max="100" value="40">
+          <div class="ends"><span>Contemplatif</span><span>Haletant</span></div>
+        </div>
+        <div class="ctl">
+          <label for="rImag">Imaginaire <output id="oImag">Un peu</output></label>
+          <input type="range" id="rImag" min="0" max="100" value="30">
+          <div class="ends"><span>Réaliste</span><span>Fantastique</span></div>
+        </div>
+        <div class="ctl">
+          <label for="rLen">Longueur max <output id="oLen">400 pages</output></label>
+          <input type="range" id="rLen" min="40" max="500" step="10" value="400">
+          <div class="ends"><span>40 p.</span><span>500 p.</span></div>
+        </div>
+        <div class="presets" role="group" aria-label="Envies prêtes">
+          <button class="chip" data-preset="plage">☀️ Lecture de plage</button>
+          <button class="chip" data-preset="frisson">🕯️ Frisson nocturne</button>
+          <button class="chip" data-preset="evasion">🚀 Évasion totale</button>
+          <button class="chip" data-preset="enfant">🧸 Histoire du soir</button>
+        </div>
+      </div>
+      <div class="card sky-card">
+        <svg viewBox="0 0 400 300" id="sky" role="img" aria-label="Constellation des livres selon vos envies">
+          <defs>
+            <radialGradient id="youGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g id="skyGrid"></g>
+          <g id="skyLinks"></g>
+          <g id="skyStars"></g>
+          <g id="skyYou"><circle r="34" fill="url(#youGlow)"/><circle r="7" class="you-dot"/></g>
+          <text x="200" y="292" text-anchor="middle" class="axis">Réaliste ← imaginaire → Fantastique</text>
+          <text x="10" y="150" class="axis" transform="rotate(-90 10 150)" text-anchor="middle">Lumineux ← ambiance → Sombre</text>
+        </svg>
+        <div class="match-best" id="bestMatch"></div>
+      </div>
+      <div class="card ranks-card">
+        <h3>Vos correspondances</h3>
+        <ol class="ranks" id="ranks"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ VITRINE ============================ -->
+<section class="sec" id="vitrine">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">03 · La vitrine</p>
+      <h2>Composez la vitrine <em>du mois.</em></h2>
+      <p class="sub">Glissez les couvertures sur les présentoirs (souris, doigt, ou touchez un livre puis un présentoir). Chaque présentoir a sa règle : un polar ne va pas chez les enfants, un livre épuisé ne s'expose pas.</p>
+    </div>
+    <div class="window">
+      <div class="window-glass" aria-hidden="true"></div>
+      <div class="stands" id="stands"></div>
+      <div class="window-score">
+        <div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62a50 50 0 0 1 100 0" class="g-bg"/><path d="M10 62a50 50 0 0 1 100 0" class="g-fg" id="gaugeArc"/></svg><b id="windowScore">0</b></div>
+        <p>Attrait de la vitrine<br><small id="windowTxt">Ajoutez des livres</small></p>
+      </div>
+    </div>
+    <div class="tray-head">
+      <h3>Le stock</h3>
+      <p id="trayHint">Touchez un livre pour le sélectionner</p>
+    </div>
+    <div class="tray" id="tray" aria-label="Livres disponibles pour la vitrine"></div>
+  </div>
+</section>
+
+<!-- ============================ PANIER ============================ -->
+<section class="sec alt" id="panier">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">04 · Click &amp; collect</p>
+      <h2>Réservez en ligne, <em>passez le prendre.</em></h2>
+      <p class="sub">Le stock est réel : impossible d'ajouter plus d'exemplaires qu'il n'en reste. Un marque-page en cuir est offert dès 60 DT.</p>
+    </div>
+    <div class="checkout">
+      <div class="card cart">
+        <h3>Votre panier</h3>
+        <ul class="cart-list" id="cartList"></ul>
+        <p class="empty" id="cartEmpty">Votre panier est vide. Tirez un livre de l'étagère !</p>
+        <div class="gift" id="gift"><div class="gift-bar"><span id="giftFill"></span></div><p id="giftTxt">Plus que 60,000 DT pour le marque-page offert</p></div>
+        <dl class="totals">
+          <div><dt>Livres</dt><dd id="cQty">0</dd></div>
+          <div class="grand"><dt>Total</dt><dd id="cTotal">0,000 DT</dd></div>
+        </dl>
+      </div>
+      <form class="card form" id="orderForm" novalidate>
+        <h3>Retrait en librairie</h3>
+        <div class="field">
+          <label for="fName">Nom et prénom</label>
+          <input id="fName" autocomplete="name" placeholder="Ex. Salma Ben Ali">
+          <p class="err" id="eName"></p>
+        </div>
+        <div class="field">
+          <label for="fPhone">Téléphone</label>
+          <input id="fPhone" inputmode="numeric" autocomplete="tel" placeholder="8 chiffres">
+          <p class="err" id="ePhone"></p>
+        </div>
+        <div class="field">
+          <label for="fSlot">Créneau de retrait</label>
+          <select id="fSlot">
+            <option value="">Choisir un créneau</option>
+            <option value="a" disabled>Aujourd'hui 10:00 – 12:00 (complet)</option>
+            <option value="b">Aujourd'hui 17:00 – 19:00</option>
+            <option value="c">Demain 10:00 – 12:00</option>
+            <option value="d">Demain 17:00 – 19:00</option>
+          </select>
+          <p class="err" id="eSlot"></p>
+        </div>
+        <label class="check"><input type="checkbox" id="fWrap"> Emballage cadeau (+3,000 DT)</label>
+        <p class="err" id="eCart"></p>
+        <button class="btn primary wide" type="submit" id="orderBtn">Réserver mes livres</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CHIFFRES ============================ -->
+<section class="sec" id="chiffres">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">05 · Chiffres</p>
+      <h2>La librairie, <em>en direct.</em></h2>
+    </div>
+    <div class="stats">
+      <div class="card stat"><span>Ventes de la semaine</span><b id="sCa">0</b><small>DT</small></div>
+      <div class="card stat"><span>Livres vendus</span><b id="sSold">0</b><small>exemplaires</small></div>
+      <div class="card stat"><span>Panier moyen</span><b id="sAvg">0</b><small>DT</small></div>
+      <div class="card stat"><span>En vitrine</span><b id="sWin">0</b><small>livres</small></div>
+    </div>
+    <div class="charts">
+      <div class="card chart">
+        <h3>Ventes des 7 derniers jours</h3>
+        <div class="bars" id="bars"></div>
+        <p class="peak" id="peakTxt"></p>
+      </div>
+      <div class="card chart">
+        <h3>Ventes par genre</h3>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" id="donut" aria-hidden="true"></svg>
+          <ul class="legend" id="donutLegend"></ul>
+        </div>
+      </div>
+      <div class="card chart">
+        <h3>Meilleures ventes</h3>
+        <ol class="toplist" id="topList"></ol>
+      </div>
+    </div>
+    <div class="reset-row"><button class="btn ghost sm" id="resetBtn">Réinitialiser la démo</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Folio</b> · 12 rue des Libraires, La Marsa · Ouvert du mardi au dimanche, 9:00 – 19:30</p>
+    <p>Librairie, auteurs et titres fictifs · Conçu et développé par <b>Rayen Ayed</b> — @rayen_ayed_ranos</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-ico" aria-hidden="true">📚</div>
+    <h3 id="modalTitle">Réservation confirmée</h3>
+    <p id="modalText"></p>
+    <p class="modal-code">Code de retrait <b id="modalCode">FOL-0000</b></p>
+    <button class="btn primary" id="modalClose">Parfait</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
